@@ -34,7 +34,7 @@ SITE = "Kockafüzet"
 
 ORDER = ["core.js", "visuals.js", "interact.js", "mapdata.js", "map.js", "lab.js",
          "matek-1.js", "matek-2.js", "matek-3.js", "matek-4.js", "matek-extra.js",
-         "magyar-1.js", "magyar-2.js", "magyar-3.js", "magyar-4.js", "kornyezet-4.js", "kornyezet-3.js", "more.js", "vakterkep.js", "deep-k4.js", "deep-magyar.js", "sections.js",
+         "magyar-1.js", "magyar-2.js", "magyar-3.js", "magyar-4.js", "kornyezet-4.js", "kornyezet-3.js", "more.js", "vakterkep.js", "deep-k4.js", "deep-k3.js", "deep-magyar.js", "sections.js",
          "modes.js", "features.js", "explain.js", "history.js", "review.js", "zz-boot.js"]
 
 # ---------- JS ----------

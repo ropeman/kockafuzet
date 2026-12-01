@@ -1,5 +1,5 @@
-/* Kockafüzet service worker: works offline after the first visit. Version 87128185 */
-const CACHE = 'kockafuzet-87128185';
+/* Kockafüzet service worker: works offline after the first visit. Version 7f7aef08 */
+const CACHE = 'kockafuzet-7f7aef08';
 const PRECACHE = [
  "/",
  "/adatvedelem/",
@@ -20,9 +20,9 @@ const PRECACHE = [
  "/jatek/penz/",
  "/jatek/szorzo/",
  "/jatek/hibak/",
- "/assets/app.css?v=87128185",
- "/assets/app.js?v=87128185",
- "/assets/theme.js?v=87128185",
+ "/assets/app.css?v=7f7aef08",
+ "/assets/app.js?v=7f7aef08",
+ "/assets/theme.js?v=7f7aef08",
  "/favicon.svg",
  "/manifest.webmanifest",
  "/assets/fonts/fredoka-latin-500-normal.woff2",
