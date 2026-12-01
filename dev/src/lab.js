@@ -44,7 +44,9 @@ LAB.heat = (q, onSeen) => {
 
 /* ---------- 2. Úszik vagy elsüllyed? ---------- */
 const FLOAT = [['fadarab', '🪵', 1], ['alma', '🍎', 1], ['jégkocka', '🧊', 1], ['műanyag labda', '🏐', 1], ['falevél', '🍂', 1], ['gyertya', '🕯️', 1], ['parafa dugó', '<span class="cork"></span>', 1],
-  ['vascsavar', '🔩', 0], ['kő', '🪨', 0], ['pénzérme', '🪙', 0], ['kulcs', '🔑', 0], ['üveggolyó', '<span class="marble"></span>', 0], ['kanál', '🥄', 0]];
+  ['vascsavar', '🔩', 0], ['kő', '🪨', 0], ['pénzérme', '🪙', 0], ['kulcs', '🔑', 0], ['üveggolyó', '<span class="marble"></span>', 0], ['kanál', '🥄', 0],
+  ['szivacs', '🧽', 1], ['banán', '🍌', 1], ['narancs', '🍊', 1], ['citrom', '🍋', 1], ['faceruza', '✏️', 1],
+  ['krumpli', '🥔', 0], ['kalapács', '🔨', 0], ['olló', '✂️', 0], ['villa', '🍴', 0]];
 LAB.float = (q, onSeen) => {
   const [name, em, fl] = FLOAT.find(f => f[0] === q.item);
   const obj = h('div', { class: 'fobj', html: em });
@@ -108,6 +110,6 @@ UI.lab.judge = (q, r) => r === q.answer;
 /* ---------- generators ---------- */
 const labQ = (lab, prompt, answer, wrongs, extra) => ({ type: 'lab', lab, prompt: '🧪 ' + prompt, answer, options: shuffle([answer, ...wrongs]).map(v => ({ value: v, html: v })), answerText: answer, ...extra });
 const heatLab = L => { const m = L === 1 ? 'melt' : L === 2 ? pick(['melt', 'freeze']) : pick(['boil', 'freeze', 'melt']), H = HEAT[m]; return labQ('heat', H.prompt, H.answer, H.wrongs, { mode: m, hint: 'A víz 0 °C-on fagy meg, és a jég 0 °C-on olvad el. 100 °C-on a víz forr.', explain: H.obs }); };
-const floatLab = L => { const pool = L === 1 ? FLOAT.filter(f => ['fadarab', 'alma', 'kő', 'vascsavar', 'pénzérme', 'műanyag labda', 'kulcs', 'jégkocka'].includes(f[0])) : FLOAT; const [n, , fl] = pick(pool); return labQ('float', `Úszik vagy elsüllyed ${artOf(n)} <b>${n}</b>, ha vízbe teszed?`, fl ? 'úszik a víz tetején' : 'elsüllyed', [fl ? 'elsüllyed' : 'úszik a víz tetején'], { item: n, hint: 'Ami könnyebb, mint ugyanannyi víz, az úszik. A fa, a jég és a legtöbb műanyag úszik; a fémek és a kövek elsüllyednek.' }); };
+const floatLab = L => { const pool = L === 1 ? FLOAT.filter(f => ['fadarab', 'alma', 'kő', 'vascsavar', 'pénzérme', 'műanyag labda', 'kulcs', 'jégkocka', 'narancs', 'faceruza', 'krumpli', 'olló'].includes(f[0])) : FLOAT; const [n, , fl] = pick(pool); return labQ('float', `Úszik vagy elsüllyed ${artOf(n)} <b>${n}</b>, ha vízbe teszed?`, fl ? 'úszik a víz tetején' : 'elsüllyed', [fl ? 'elsüllyed' : 'úszik a víz tetején'], { item: n, hint: 'Ami könnyebb, mint ugyanannyi víz, az úszik. A fa, a jég és a legtöbb műanyag úszik; a fémek és a kövek elsüllyednek.' }); };
 const dissolveLab = L => { const it = pick(L === 1 ? ['cukor', 'homok', 'só'] : Object.keys(DISSOLVE)), k = DISSOLVE[it]; return labQ('dissolve', `Mi történik ${artOf(it)} <b>${INSTR[it]}</b>, ha ${it === 'olaj' ? 'vízbe öntöd' : 'vízbe szórod'} és megkevered?`, DIS_TXT[k], Object.values(DIS_TXT).filter(x => x !== DIS_TXT[k]), { item: it, hint: 'A cukor és a só feloldódik a vízben. A homok és a kavics leülepszik. Az olaj a víz tetején marad.' }); };
 const LAB_GENS = { heat: heatLab, float: floatLab, dissolve: dissolveLab };
