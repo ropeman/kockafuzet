@@ -37,6 +37,7 @@ const SECTIONS = {
     ['Szavak és szövegek', ['meaning', 'comp']]],
   'kornyezet-4': [
     ['Hazánk földrajza', ['dolgozat', 'regions', 'nagytaj', 'hegyseg', 'dombsag', 'folyoink', 'tavaink', 'folyok', 'landform', 'country', 'megyek', 'tajak', 'hidak']],
+    ['Vaktérkép', ['vakvegyes', 'vakvaros', 'vakhegy', 'vakalfold', 'vakviz', 'vaklatnivalo', 'vakmegye', 'vakszomszed']],
     ['Tájékozódás, térkép, Föld', ['compass', 'terkepolv', 'terkep', 'fold']],
     ['Élővilág', ['plant', 'animal', 'habitat', 'haszon', 'kornyvedelem']],
     ['Testünk, egészségünk', ['body', 'health']],
