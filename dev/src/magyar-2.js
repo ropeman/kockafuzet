@@ -44,6 +44,8 @@ function hyphChoice(w) {
 const emojiVis = em => `<div class="big-emoji" role="img" aria-label="kép">${em}</div>`;
 const gapAt = (w, i, n = 1) => w.slice(0, i) + '<span class="blank">…</span>' + w.slice(i + n);
 
+/* extra words for "Hány betű?": every count checked with tok() */
+const LETTER_EXTRA = ['szilva', 'cseresznye', 'szappan', 'nyaklánc', 'kesztyű', 'tányér', 'hagyma', 'csokoládé', 'szivárvány', 'gyümölcs', 'fészek', 'papucs', 'palacsinta', 'bagoly', 'folyosó', 'nyereg', 'szekrény', 'zsemle', 'könyv', 'kígyó', 'négyzet', 'szőnyeg', 'vadász', 'korcsolya', 'gesztenye', 'mogyoró', 'fagylalt', 'osztály', 'szünet', 'szarvas', 'kecske', 'szöcske', 'csizma', 'szoknya', 'tölgy', 'ecset', 'méhecske'];
 const MG2 = {
   abc(L) {
     if (L === 3) return M4G.abc(1);
@@ -102,7 +104,7 @@ const MG2 = {
   },
   meaning(L) { return M4G.meaning(L === 3 ? 2 : 1); },
   letters(L) {
-    const ok = WORDS.filter(w => !/(ssz|tty|ggy|nny|lly|zzs|ccs|ddz|dzs)/.test(w));
+    const ok = [...new Set([...WORDS, ...LETTER_EXTRA])].filter(w => !/(ssz|tty|ggy|nny|lly|zzs|ccs|ddz|dzs)/.test(w));
     const dg = w => tok(w).filter(g => g.length > 1).length;
     const pool = ok.filter(w => L === 1 ? dg(w) === 0 && tok(w).length <= 5 : L === 2 ? dg(w) === 1 : dg(w) >= 1 && tok(w).length >= 5);
     const w = pick(pool.length ? pool : ok);

@@ -110,7 +110,7 @@ const M4G = {
     const tr = pick(TENSE), names = ['jelen', 'múlt', 'jövő'], idx = ri(0, 2);
     if (L === 3) { const ask = names[idx]; return mcq(`Melyik mondat szól a <b>${ask} időről</b>?`, tr[idx], tr.filter((_, i) => i !== idx), { fmt: v => v, hint: 'Múlt: -t, -tt, -ott; jelen: most történik; jövő: „fog”.' }); }
     const adv = L === 1 ? ['Most', 'Tegnap', 'Holnap'][idx] + ' ' : '';
-    let s = tr[idx]; if (adv) s = adv + s[0].toLowerCase() + s.slice(1);
+    let s = tr[idx]; if (adv) s = adv + (/^(Az?|Apa|Anya|Nagyapa|Nagymama) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s);   // names stay capitalised ("Tegnap Anna olvasott."), common nouns do not ("Tegnap apa főzött.")
     return { type: 'choice', prompt: `Melyik időben van az ige?<br><b>${s}</b>`, answer: names[idx], options: names.map(n => ({ value: n, html: n + ' idő' })), hint: 'Múlt: már megtörtént. Jelen: most történik. Jövő: még nem történt meg, „fog” segíti.' };
   },
   meaning(L) {
