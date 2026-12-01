@@ -281,14 +281,30 @@ function nextQ() {
   if (S.n >= S.total) return finish();
   let q;
   if (S.list) { S.q = S.list[S.n]; S.tries = 0; S.n++; return renderQ(); }
-  // never repeat a question within one round; give up only if the topic has too few different questions
-  // (if this level has run out of new questions, borrow one from the nearest other level)
+  // never repeat a question within one round, and avoid the ones this child saw in recent rounds of the topic:
+  // 1) new to this child lately, at this level  2) same, at a neighbouring level
+  // 3) not yet in this round, the one seen longest ago  4) anything not yet in this round, borrowing from other levels
   S.seen = S.seen || new Set();
+  const recent = recentOf(S), age = new Map(recent.map((h, i) => [h, i]));   // smaller index = seen longer ago
+  const notRecent = L => { for (let k = 0; k < 60; k++) { const x = S.topic.gen(L), key = qKey(x); if (!S.seen.has(key) && !age.has(qHash(key))) return x; } return null; };
+  const oldest = L => { let best = null, bestAge = Infinity; for (let k = 0; k < 60; k++) { const x = S.topic.gen(L), key = qKey(x); if (S.seen.has(key)) continue; const a = age.has(qHash(key)) ? age.get(qHash(key)) : -1; if (a < bestAge) { best = x; bestAge = a; } } return best; };
   const fresh = L => { for (let k = 0; k < 60; k++) { const x = S.topic.gen(L); if (!S.seen.has(qKey(x))) return x; } return null; };
-  q = [S.level, S.level - 1, S.level + 1, S.level - 2, S.level + 2].filter(L => L >= 1 && L <= 3).reduce((got, L) => got || fresh(L), null) || S.topic.gen(S.level);
+  const lv = [S.level, S.level - 1, S.level + 1, S.level - 2, S.level + 2].filter(L => L >= 1 && L <= 3);
+  q = notRecent(S.level) || lv.slice(1, 3).filter(L => Math.abs(L - S.level) === 1).reduce((got, L) => got || notRecent(L), null)
+    || oldest(S.level) || lv.reduce((got, L) => got || fresh(L), null) || S.topic.gen(S.level);
   S.seen.add(qKey(q));
+  rememberRecent(S, qHash(qKey(q)));
   S.q = q; S.tries = 0; S.n++;
   renderQ();
+}
+// questions a child saw in recent rounds of a topic (short hashes, newest last), kept on this device
+const RECENT_MAX = 100;
+function qHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function recentOf(s) { if (!s.page || !s.topic || s.list) return []; const r = store.get(pk(s.page.id, s.topic.id, 'recent'), []); return Array.isArray(r) ? r : []; }
+function rememberRecent(s, h) {
+  if (!s.page || !s.topic || s.list) return;
+  const r = recentOf(s).filter(x => x !== h); r.push(h);
+  store.set(pk(s.page.id, s.topic.id, 'recent'), r.slice(-RECENT_MAX));
 }
 const PRAISE = ['Ügyes!', 'Szuper!', 'Így van!', 'Remek!', 'Pontos!', 'Nagyszerű!'];
 
