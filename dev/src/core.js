@@ -42,6 +42,8 @@ const pk = (page, topic, f) => `tt.${active}.${page}.${topic}.${f}`;
 
 /* ===== sound & speech ===== */
 let muted = store.get('tt.mute', false), ac = null;
+// the settings dialog (theme.js) writes localStorage directly and announces each change
+document.addEventListener('kf-settings', e => { if (e.detail && e.detail.key === 'tt.mute') muted = !!e.detail.value; });
 function beep(ok) {
   if (muted) return;
   try {
@@ -213,7 +215,7 @@ function showHub() {
     ...blocks,
     ...(typeof hubExtras === 'function' ? hubExtras() : []),
     h('div', { class: 'prefs' },
-      h('button', { class: 'linkbtn', onclick: () => { muted = !muted; store.set('tt.mute', muted); showHub(); } }, muted ? 'Hang be' : 'Hang ki'),
+      h('button', { class: 'linkbtn', onclick: () => window.kfSettings && window.kfSettings.open() }, '⚙ Beállítások'),
       h('span', { class: 'foot' }, 'A csillagok az eszköz böngészőjében tárolódnak. ' + (canSpeak() ? 'Felolvasás: elérhető, minden feladatnál van „Felolvasom” gomb.' : 'Felolvasás: ezen az eszközön nincs magyar hang, ezért a „Felolvasom” gomb nem jelenik meg.')))
   );
 }

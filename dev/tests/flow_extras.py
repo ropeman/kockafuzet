@@ -40,12 +40,12 @@ try:
         pg.wait_for_timeout(3400)
         check(pg.evaluate("S.n") == n0 + 1, "moved to the next question after 3 s")
 
-        # 2) wrong answer (twice): waits longer (6 s)
+        # 2) wrong answer (twice): waits the same 3 s
         pg.evaluate(ANSWER, False); pg.wait_for_timeout(50)
         if pg.evaluate("!S.done && !document.querySelector('.next')"): pg.evaluate(ANSWER, False)
         pg.wait_for_timeout(100)
         t = pg.locator(".next").inner_text()
-        check("(6)" in t, f"wrong answer waits 6 s: {t!r}")
+        check("(3)" in t, f"wrong answer also waits 3 s: {t!r}")
 
         # 3) tapping somewhere else stops the countdown
         n1 = pg.evaluate("S.n")
@@ -56,7 +56,7 @@ try:
 
         # 4) the chip cycles 3 → 5 → 8 → ki and is remembered
         pg.locator(".autochip").click(); pg.wait_for_timeout(50)
-        check("(10)" in pg.locator(".next").inner_text(), "chip → 5 s restarts the countdown (10 after a wrong answer)")
+        check("(5)" in pg.locator(".next").inner_text(), "chip → 5 s restarts the countdown (5 after a wrong answer too)")
         pg.locator(".autochip").click(); pg.locator(".autochip").click(); pg.wait_for_timeout(50)
         check(pg.locator(".autochip").inner_text().strip() == "⏱ ki", "chip can switch it off")
         check(pg.evaluate("store.get('tt.autonext')") == 0, "setting is saved")

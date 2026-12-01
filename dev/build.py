@@ -71,6 +71,7 @@ VER = hashlib.sha1((app_js + css + (SRC / "theme.js").read_text(encoding="utf-8"
 # ---------- HTML ----------
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>'
+GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 
 def page_html(title, desc, data_page="", body_extra="", script=True, path=""):
     dp = f' data-page="{data_page}"' if data_page else ""
@@ -94,7 +95,7 @@ def page_html(title, desc, data_page="", body_extra="", script=True, path=""):
 <header class="site-head"><div class="site-head-in">
 <a class="brand" href="{BASE}">{redesign.LOGO}<span>Kockafüzet</span></a>
 <nav class="site-nav" aria-label="Tantárgyak"><a class="m" href="{BASE}#matek">Matematika</a><a class="h" href="{BASE}#magyar">Magyar</a><a class="k" href="{BASE}#kornyezet">Környezet</a><a class="x" href="{BASE}#jatekok">Játékok</a></nav>
-<button class="theme-switch" type="button" id="theme-btn" role="switch" aria-checked="false" aria-label="Sötét mód" title="Világos / sötét mód"><span class="ts-ico ts-l">{SUN}</span><span class="ts-ico ts-r">{MOON}</span><span class="ts-knob"><span class="k-sun">{SUN}</span><span class="k-moon">{MOON}</span></span></button>
+<button class="set-btn" type="button" id="settings-btn" aria-haspopup="dialog" aria-label="Beállítások" title="Beállítások: megjelenés, továbblépés, hang">{GEAR}</button>
 </div></header>
 <main id="app">{body_extra}</main>
 <footer class="site-foot"><div class="site-foot-in">

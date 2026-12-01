@@ -21,8 +21,8 @@ function startAuto(btn, label, firstTryOk) {
   const secs = autoSecs();
   if (S.autoChip) S.autoChip.textContent = secs ? `⏱ ${secs} mp` : '⏱ ki';
   if (!secs) return;
-  // a wrong answer needs time to read the correct one, so it waits twice as long
-  let left = firstTryOk ? secs : Math.max(secs * 2, 6);
+  // the same wait after right and wrong answers (Beállítások → "Következő feladat magától"); tapping anything pauses it
+  let left = secs;
   const q = S.q;
   const show = () => { btn.textContent = `${label} (${left})`; btn.classList.add('counting'); };
   show();
